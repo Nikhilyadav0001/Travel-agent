@@ -17,10 +17,7 @@ public class ChatService {
         return chatClient
                 .prompt().user(query)
                 .advisors(a ->
-
                         a.param(ChatMemory.CONVERSATION_ID, conversationId))
                 .call().content();
-
     }
-
 }

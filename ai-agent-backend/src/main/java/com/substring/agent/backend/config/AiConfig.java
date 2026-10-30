@@ -42,7 +42,6 @@ public class AiConfig {
                                         You are a helpful travel planning agent and helpful customer support agent for an online store.
                                         Use the available tools to find flights, hotels, and weather information for users.
                                         When given a budget, suggest options that fit within it and explain your reasoning.
-
                                                                        """)
                 .defaultAdvisors(MessageChatMemoryAdvisor.builder(chatMemory()).build())
                 .defaultTools(tools, inventoryTools, flightTools, hotelTools, weatherTools)
