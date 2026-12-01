@@ -4,6 +4,10 @@ server:
 spring:
   application:
     name: ai-agent-backend
+  config:
+    import:
+      - optional:file:.env[.properties]
+      - optional:file:../.env[.properties]
 
   ai:
     openai:
@@ -14,3 +18,14 @@ spring:
           model: openai/gpt-oss-20b
           extra-body:
             reasoning_format: hidden
+
+external:
+  weather:
+    api-key: ${WEATHER_API_KEY:}
+    base-url: ${WEATHER_API_BASE_URL:https://api.openweathermap.org/data/2.5}
+  flight:
+    api-key: ${FLIGHT_API_KEY:}
+    base-url: ${FLIGHT_API_BASE_URL:https://api.flightapi.io}
+  hotel:
+    api-key: ${HOTEL_API_KEY:}
+    base-url: ${HOTEL_API_BASE_URL:https://api.makcorps.com}
